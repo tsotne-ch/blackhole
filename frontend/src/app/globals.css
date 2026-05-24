@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #08090d;
+  --bg-charcoal: #0c0e14;
+  --grid-line: rgba(255, 255, 255, 0.03);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg-void);
+  color: rgba(255, 255, 255, 0.92);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-2xl border border-white/[0.06] bg-graphite/45 backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .ambient-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 75%);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-white/[0.08] bg-void/80 px-4 py-3 text-sm text-white/90 outline-none transition;
+  }
+
+  .input-field:focus {
+    @apply border-accent-indigo/40;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.08);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-medium text-white transition;
+    background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 100%);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white/85 transition hover:bg-white/[0.08];
+  }
+
+  /* Anti-cheat: lock selection & drag on interview surfaces */
+  .interview-secure {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .interview-secure * {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .interview-secure input,
+  .interview-secure textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+.interview-secure ::selection {
+  background: transparent;
+  color: inherit;
+}
